@@ -275,7 +275,7 @@ class App(ctk.CTk):
                         + ")"
                     )
                     + "\n\nVoltage: "
-                    + str(selected_batteries[i].get_voltage())
+                    + format(selected_batteries[i].get_voltage(), ".3f")
                     + "\n\n# Cycles: "
                     + str(selected_batteries[i].get_num_cycles())
                     + self.display_charging_status(selected_batteries[i])
