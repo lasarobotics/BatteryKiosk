@@ -239,7 +239,13 @@ class App(ctk.CTk):
             str_hours = " Hours, " if hours > 1 else " Hour, "
             return str(hours) + str_hours + str(minutes) + str_minutes
         return str(minutes) + str_minutes
-
+    
+    def display_charging_status(self,battery):
+        if(battery.get_charge_state_string == "Charging"):
+            return "\n\nCharging for: " + self.seconds_converter(battery.get_cycle_charge_time())
+        else:
+            return str("\n\nNot Charging")
+        
     # Displays the information
     def display_batteries(self):
         self.wake_can()
@@ -248,15 +254,13 @@ class App(ctk.CTk):
             if selected_batteries[i] is not None:
                 self.battery_labels[i].configure(
                     text="Battery: "
-                    + str(selected_batteries[i].sensor_id)
+                    + str(selected_batteries[i].get_nickname() + " (" + selected_batteries[i].sensor_id + ")")
                     + "\n\nVoltage: "
                     + str(selected_batteries[i].get_voltage())
                     + "\n\n# Cycles: "
                     + str(selected_batteries[i].get_num_cycles())
-                    + "\n\nCharging for: "
-                    + self.seconds_converter(
-                        selected_batteries[i].get_cycle_charge_time()
-                    )+"\n",
+                    + self.display_charging_status(selected_batteries[i])
+                    +"\n",
                     fg_color="transparent"
                 )
                 if selected_batteries[i].get_voltage() < 12:
