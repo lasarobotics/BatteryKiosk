@@ -80,8 +80,8 @@ class App(ctk.CTk):
             variable=self.is_match_mode,
             onvalue=False,
             offvalue=True,
-            checkbox_width=24,
-            checkbox_height=24,
+            checkbox_width=48,
+            checkbox_height=48,
             corner_radius=5,
             width=24,
             height=24
