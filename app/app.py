@@ -254,7 +254,7 @@ class App(ctk.CTk):
             if selected_batteries[i] is not None:
                 self.battery_labels[i].configure(
                     text="Battery: "
-                    + str(selected_batteries[i].get_nickname() + " (" + selected_batteries[i].sensor_id + ")")
+                    + str(selected_batteries[i].get_nickname() + " (" + str(selected_batteries[i].sensor_id) + ")")
                     + "\n\nVoltage: "
                     + str(selected_batteries[i].get_voltage())
                     + "\n\n# Cycles: "
