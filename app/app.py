@@ -19,7 +19,9 @@ class App(ctk.CTk):
 
         # Window Configuration
         self.title("Purple Haze Battery Kiosk")
-        self.geometry("1280x655")  # empirically determined - top bar seems to be about 65 px so 1280x(720-65)
+        self.geometry(
+            "1280x655"
+        )  # empirically determined - top bar seems to be about 65 px so 1280x(720-65)
         self.configure(fg_color="#663399")
         self.resizable(False, False)  # width, height
         self.protocol("WM_DELETE_WINDOW", self.on_closing)
@@ -70,7 +72,9 @@ class App(ctk.CTk):
         )
         self.test_yell.configure(state="disabled")
         self.test_yell.grid(row=0, column=1, columnspan=2, pady=(5, 0))
-        self.checkbox_frame = ctk.CTkFrame(master=self,width=150,height=30,fg_color="transparent")
+        self.checkbox_frame = ctk.CTkFrame(
+            master=self, width=150, height=30, fg_color="transparent"
+        )
         self.toggle_switch = ctk.CTkCheckBox(
             master=self.checkbox_frame,
             bg_color="transparent",
@@ -80,17 +84,25 @@ class App(ctk.CTk):
             variable=self.is_match_mode,
             onvalue=False,
             offvalue=True,
-            checkbox_width=48,
-            checkbox_height=48,
-            corner_radius=5,
+            checkbox_width=40,
+            checkbox_height=40,
+            corner_radius=8,
             width=24,
-            height=24
+            height=24,
         )
-        self.checkbox_frame.grid(row=0,column=0,padx=0, pady=(25, 0))
-        self.checkbox_frame.columnconfigure(index=0,minsize=24)
-        self.test_text=ctk.CTkLabel(master=self.checkbox_frame,text="Testing Mode\n",font=("Arial", 24),text_color="#dddddd",anchor="n")
-        self.toggle_switch.grid(row=0, column=0,sticky="n",pady=2.5)
-        self.test_text.grid(row=0,column=1,sticky="nw")
+        self.checkbox_frame.grid(row=0, column=0, padx=0, pady=(25, 0))
+        self.checkbox_frame.columnconfigure(index=0, minsize=24)
+        self.test_text = ctk.CTkLabel(
+            master=self.checkbox_frame,
+            text="Testing Mode",
+            font=("Arial", 40),
+            text_color="#dddddd",
+            anchor="center",
+            height=0,
+            pady=4,
+        )
+        self.toggle_switch.grid(row=0, column=0, pady=2.5)
+        self.test_text.grid(row=0, column=1, sticky="nw")
         # Create Image
         self.first_logo_file = ctk.CTkImage(
             light_image=Image.open(path.join(ASSETS_DIR, "First_Logo_White.png")),
@@ -107,7 +119,7 @@ class App(ctk.CTk):
         self.second_logo_display = ctk.CTkLabel(
             master=self, image=self.second_logo_file, text=""
         )
-        self.first_logo_display.grid(row=1, column=1, padx=0, pady=0,sticky="s")
+        self.first_logo_display.grid(row=1, column=1, padx=0, pady=(0, 0), sticky="s")
 
         # Create battery frames
         self.battery2 = ctk.CTkFrame(
@@ -180,12 +192,12 @@ class App(ctk.CTk):
         if self.is_match_mode.get():
             self.configure(fg_color="#663399")
             self.second_logo_display.grid_remove()
-            self.first_logo_display.grid(row=1, column=1, padx=0, pady=0,sticky="s")
+            self.first_logo_display.grid(row=1, column=1, padx=0, pady=0, sticky="s")
             self.test_yell.configure(state="disabled")
         else:
             self.configure(fg_color="#AB1919")
             self.first_logo_display.grid_remove()
-            self.second_logo_display.grid(row=1, column=1, padx=0, pady=0,sticky="s")
+            self.second_logo_display.grid(row=1, column=1, padx=0, pady=0, sticky="s")
             self.test_yell.configure(state="normal")
 
     # Excludes batteries drawing or discharging more than 600 mA
@@ -239,13 +251,15 @@ class App(ctk.CTk):
             str_hours = " Hours, " if hours > 1 else " Hour, "
             return str(hours) + str_hours + str(minutes) + str_minutes
         return str(minutes) + str_minutes
-    
-    def display_charging_status(self,battery):
-        if(battery.get_charge_state_string == "Charging"):
-            return "\n\nCharging for: " + self.seconds_converter(battery.get_cycle_charge_time())
+
+    def display_charging_status(self, battery):
+        if battery.get_charge_state_string == "Charging":
+            return "\n\nCharging for: " + self.seconds_converter(
+                battery.get_cycle_charge_time()
+            )
         else:
             return str("\n\nNot Charging")
-        
+
     # Displays the information
     def display_batteries(self):
         self.wake_can()
@@ -254,14 +268,19 @@ class App(ctk.CTk):
             if selected_batteries[i] is not None:
                 self.battery_labels[i].configure(
                     text="Battery: "
-                    + str(selected_batteries[i].get_nickname() + " (" + str(selected_batteries[i].sensor_id) + ")")
+                    + str(
+                        selected_batteries[i].get_nickname()
+                        + " ("
+                        + str(selected_batteries[i].sensor_id)
+                        + ")"
+                    )
                     + "\n\nVoltage: "
                     + str(selected_batteries[i].get_voltage())
                     + "\n\n# Cycles: "
                     + str(selected_batteries[i].get_num_cycles())
                     + self.display_charging_status(selected_batteries[i])
-                    +"\n",
-                    fg_color="transparent"
+                    + "\n",
+                    fg_color="transparent",
                 )
                 if selected_batteries[i].get_voltage() < 12:
                     self.battery_frames[i].configure(
@@ -338,4 +357,4 @@ class App(ctk.CTk):
             self.destroy()
 
     def wake_can(self):
-      self.bus.send(self.wake_text)
+        self.bus.send(self.wake_text)
