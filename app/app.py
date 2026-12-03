@@ -37,7 +37,7 @@ class App(ctk.CTk):
         icon = Image.open(png_path)
         icon.thumbnail((64, 64), Image.Resampling.LANCZOS)
         self.icon_image = ImageTk.PhotoImage(icon)
-        self.wm_iconphoto(True, self.icon_image)
+        self.wm_iconphoto(True, self.icon_image) # type: ignore
 
         # Variables
         self.is_match_mode = tk.BooleanVar(value=True)
@@ -78,7 +78,9 @@ class App(ctk.CTk):
         self.toggle_switch = ctk.CTkCheckBox(
             master=self.checkbox_frame,
             bg_color="transparent",
-            text="",
+            text="Testing Mode",
+            font=("Arial", 40),
+            text_color="#dddddd",
             border_color="#dddddd",
             command=self.toggle_mode,
             variable=self.is_match_mode,
@@ -92,17 +94,8 @@ class App(ctk.CTk):
         )
         self.checkbox_frame.grid(row=0, column=0, padx=0, pady=(25, 0))
         self.checkbox_frame.columnconfigure(index=0, minsize=24)
-        self.test_text = ctk.CTkLabel(
-            master=self.checkbox_frame,
-            text="Testing Mode",
-            font=("Arial", 40),
-            text_color="#dddddd",
-            anchor="center",
-            height=0,
-            pady=4,
-        )
         self.toggle_switch.grid(row=0, column=0, pady=2.5)
-        self.test_text.grid(row=0, column=1, sticky="nw")
+
         # Create Image
         self.first_logo_file = ctk.CTkImage(
             light_image=Image.open(path.join(ASSETS_DIR, "First_Logo_White.png")),
@@ -176,17 +169,18 @@ class App(ctk.CTk):
         self.text3rd.grid(row=2, column=2, padx=(10, 42), pady=(30, 0), sticky="n")
 
         self.battery_frames = [self.battery1, self.battery2, self.battery3]
-        self.battery_labels = ["", "", ""]
+        self.battery_labels = []
         for i in range(3):
-            font_size = 24 if i == 0 else 22 if i == 1 else 20
-            self.battery_labels[i] = ctk.CTkLabel(
+            font_size = 24 - 2 * i
+            self.battery_labels.append(ctk.CTkLabel(
                 self.battery_frames[i],
-                text="Battery: ----\n\nVoltage: ----\n\n# Cycles: ----\n\nCharging for: ----\n",
+                text="\nBattery: ----\n\nVoltage: ----\n\n# Cycles: ----\n\nCharging for: ----\n",
                 font=("Arial", font_size),
                 fg_color="transparent",
-            )
+            ))
             self.battery_frames[i].grid_columnconfigure(0, weight=1)
-            self.battery_labels[i].grid(row=0, column=0, padx=0, pady=(40, 10))
+            self.battery_frames[i].grid_rowconfigure(0, weight=1)
+            self.battery_labels[i].grid(row=0, column=0)
 
     def toggle_mode(self):
         if self.is_match_mode.get():
@@ -267,7 +261,7 @@ class App(ctk.CTk):
         for i in range(3):
             if selected_batteries[i] is not None:
                 self.battery_labels[i].configure(
-                    text="Battery: "
+                    text="\nBattery: "
                     + str(
                         selected_batteries[i].get_nickname()
                         + " ("
